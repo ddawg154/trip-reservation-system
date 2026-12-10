@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Reserve a Seat</h2>
+
+<div class="reservation-layout">
+    <div>
+        <h3>Bus Seating Chart</h3>
+
+        <table class="seating-chart">
+            <tr>
+                <th>Row</th>
+                <th>A ($100)</th>
+                <th>B ($75)</th>
+                <th>C ($50)</th>
+                <th>D ($100)</th>
+            </tr>
+
+            {% for row in seating_chart %}
+            <tr>
+                <th>{{ loop.index }}</th>
+
+                {% for seat in row %}
+                <td class="{{ 'reserved' if seat == 'Reserved' else 'available' }}">
+                    {{ 'X' if seat == 'Reserved' else 'O' }}
+                </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+
+        <p>O = Available | X = Reserved</p>
+    </div>
+
+    <div>
+        <h3>Reservation Information</h3>
+
+        <form method="POST">
+            <label for="first_name">First Name</label>
+            <input type="text" id="first_name" name="first_name" required>
+
+            <label for="last_name">Last Name</label>
+            <input type="text" id="last_name" name="last_name" required>
+
+            <label for="row">Seat Row</label>
+            <select id="row" name="row" required>
+                {% for row in range(1, 13) %}
+                <option value="{{ row }}">{{ row }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="column">Seat Column</label>
+            <select id="column" name="column" required>
+                <option value="1">A - $100</option>
+                <option value="2">B - $75</option>
+                <option value="3">C - $50</option>
+                <option value="4">D - $100</option>
+            </select>
+
+            <button type="submit">Reserve Seat</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

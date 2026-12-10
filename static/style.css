@@ -1,0 +1,176 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #243447;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 6px;
+}
+
+.welcome, .confirmation {
+    text-align: center;
+    padding: 30px;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+button, .button {
+    display: inline-block;
+    background-color: #243447;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover, .button:hover {
+    background-color: #3c526b;
+}
+
+.reservation-layout {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.reservation-layout > div {
+    flex: 1;
+    min-width: 280px;
+}
+
+.login-container {
+    max-width: 400px;
+    margin: auto;
+}
+
+label {
+    display: block;
+    margin: 15px 0 5px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+form > button {
+    margin-top: 20px;
+}
+
+table {
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #e8e8e8;
+}
+
+.seating-chart {
+    width: 100%;
+    max-width: 500px;
+}
+
+.available {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.reserved {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.reservations-table {
+    width: 100%;
+}
+
+.reservations-table button {
+    margin: 0;
+}
+
+.delete-button {
+    background-color: #b83232;
+}
+
+.delete-button:hover {
+    background-color: #922626;
+}
+
+.message {
+    background-color: #fff3cd;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.confirmation button, .confirmation .button {
+    margin: 10px;
+}
+
+@media (max-width: 700px) {
+    main {
+        margin: 15px;
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .menu, .reservation-layout {
+        flex-direction: column;
+    }
+}
+
+@media print {
+    header, button, .button {
+        display: none;
+    }
+}

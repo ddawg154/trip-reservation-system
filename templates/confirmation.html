@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="confirmation">
+    <h2>Reservation Successful!</h2>
+
+    <p>Your seat has been reserved.</p>
+
+    <p><strong>Passenger:</strong> {{ name }}</p>
+    <p><strong>Seat:</strong> {{ row }}{{ column }}</p>
+    <p><strong>Total Cost:</strong> ${{ price }}</p>
+    <p><strong>Reservation Code:</strong> {{ code }}</p>
+
+    <p>Please save your reservation code for future reference.</p>
+
+    <button onclick="window.print()">Print Reservation</button>
+
+    <a class="button" href="{{ url_for('home') }}">
+        Return Home
+    </a>
+</div>
+{% endblock %}

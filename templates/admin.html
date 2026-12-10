@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Administrator Dashboard</h2>
+
+<h3>Total Sales: ${{ total_sales }}</h3>
+
+<h3>Bus Seating Chart</h3>
+
+<table class="seating-chart">
+    <tr>
+        <th>Row</th>
+        <th>A</th>
+        <th>B</th>
+        <th>C</th>
+        <th>D</th>
+    </tr>
+
+    {% for row in seating_chart %}
+    <tr>
+        <th>{{ loop.index }}</th>
+
+        {% for seat in row %}
+        <td class="{{ 'reserved' if seat == 'Reserved' else 'available' }}">
+            {{ 'X' if seat == 'Reserved' else 'O' }}
+        </td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+
+<p>O = Available | X = Reserved</p>
+
+<h3>Current Reservations ({{ reservations|length }})</h3>
+
+<table class="reservations-table">
+    <tr>
+        <th>Passenger Name</th>
+        <th>Seat Row</th>
+        <th>Seat Column</th>
+        <th>Reservation Code</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+
+    {% for reservation in reservations %}
+    <tr>
+        <td>{{ reservation.passengerName }}</td>
+        <td>{{ reservation.seatRow + 1 }}</td>
+        <td>{{ "ABCD"[reservation.seatColumn] }}</td>
+        <td>{{ reservation.eTicketNumber }}</td>
+        <td>${{ cost_matrix[reservation.seatRow][reservation.seatColumn] }}</td>
+        <td>
+            <form method="POST"
+                  action="{{ url_for('delete_reservation', reservation_id=reservation.id) }}"
+                  onsubmit="return confirm('Delete this reservation?');">
+                <button class="delete-button" type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="6">No reservations found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<form method="POST" action="{{ url_for('logout') }}">
+    <button type="submit">Logout</button>
+</form>
+{% endblock %}

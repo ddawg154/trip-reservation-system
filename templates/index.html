@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="welcome">
+    <h2>Welcome to the Trip Reservation System</h2>
+    <p>Reserve your bus seat for the upcoming hackathon.</p>
+
+    <div class="menu">
+        <a class="button" href="{{ url_for('reserve') }}">
+            Reserve a Seat
+        </a>
+
+        <a class="button" href="{{ url_for('login') }}">
+            Administrator Login
+        </a>
+    </div>
+</div>
+{% endblock %}
